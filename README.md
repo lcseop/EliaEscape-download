@@ -5,11 +5,12 @@
 
 ## 받기
 
-[**최신 버전 받기 (EliaEscape-Windows.zip)**](https://github.com/lcseop/EliaEscape-download/releases/latest/download/EliaEscape-Windows.zip)
+[**최신 버전 설치 파일 받기 (SpikiByHobagiLife-Setup.exe)**](https://github.com/lcseop/EliaEscape-download/releases/latest/download/SpikiByHobagiLife-Setup.exe)
 
-1. 압축을 풀고 `EliaEscape.exe`를 실행해요.
+1. 받은 설치 파일을 실행해요.
 2. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 눌러요.
-3. 로비의 로그인 버튼을 누르면 브라우저가 열려요. 웹에서 쓰던 구글 계정으로 로그인하고 **이 PC 연결**을 눌러요.
+3. **다음**을 눌러 설치하고, 바탕화면의 **스피키 바이 호바기라이프**로 켜요.
+4. 로비의 로그인 버튼을 누르면 브라우저가 열려요. 웹에서 쓰던 구글 계정으로 로그인하고 **이 PC 연결**을 눌러요.
 
 계정, 골드, 어사이드는 웹과 그대로 이어져요. 새 버전이 나오면 프로그램이 켜질 때 스스로 업데이트해요.
 
