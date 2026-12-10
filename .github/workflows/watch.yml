@@ -1,0 +1,41 @@
+# Goes into the public download repository as .github/workflows/watch.yml (with watch.py next to it as watch/watch.py):
+# Actions minutes are free there. The Discord address is the repository secret DISCORD_WEBHOOK.
+name: server watch
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"     # every 10 minutes (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "시험 알림 한 번 보내기"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read                   # to read how the previous run ended
+
+concurrency:
+  group: server-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test message
+        if: ${{ inputs.test }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 watch/watch.py --test
+      - name: Check the server
+        if: ${{ !inputs.test }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PREVIOUS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/watch.yml/runs?status=completed&per_page=10" \
+            --jq '[.workflow_runs[] | select(.conclusion=="success" or .conclusion=="failure")][0].conclusion' || true)
+          PREVIOUS="$PREVIOUS" python3 watch/watch.py
